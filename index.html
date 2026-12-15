@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Education Advisory Suite | Client Strategy & CRM Playbook (2026–2027)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-navy: #0a1120;
+            --bg-card: rgba(20, 31, 53, 0.82);
+            --bg-card-solid: #141f35;
+            --border-glass: rgba(197, 155, 39, 0.25);
+            --gold: #c59b27;
+            --gold-light: #e3be53;
+            --gold-dim: rgba(197, 155, 39, 0.14);
+            --text-main: #f3f5f8;
+            --text-muted: #94a3b8;
+            --emerald: #10b981;
+            --emerald-dim: rgba(16, 185, 129, 0.14);
+            --amber: #f59e0b;
+            --amber-dim: rgba(245, 158, 11, 0.14);
+            --blue-accent: #38bdf8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-navy);
+            background-image: 
+                radial-gradient(circle at 12% 10%, rgba(197, 155, 39, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(30, 58, 138, 0.22) 0%, transparent 48%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 64px;
+        }
+
+        h1, h2, h3, .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* Sticky Header */
+        header {
+            border-bottom: 1px solid var(--border-glass);
+            background: rgba(10, 17, 32, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 14px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+
+        .brand-badge {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), #8f6d13);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: #0a1120; font-size: 15px;
+        }
+
+        .brand-title { font-size: 17px; font-weight: 700; color: var(--text-main); }
+        .brand-sub { font-size: 12px; color: var(--gold-light); }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .mode-switcher {
+            display: flex;
+            background: rgba(13, 22, 41, 0.9);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--gold);
+            color: #0a1120;
+        }
+
+        .lang-toggle, .btn-outline {
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 8px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .lang-toggle:hover, .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        .module-view { display: none; }
+        .module-view.active { display: block; }
+
+        /* Hero */
+        .hero { padding: 34px 0 22px; }
+        .hero-tag {
+            display: inline-block;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-glass);
+            color: var(--gold-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .hero h1 { font-size: clamp(23px, 3.2vw, 34px); font-weight: 800; line-height: 1.22; margin-bottom: 8px; }
+        .hero p { color: var(--text-muted); max-width: 840px; font-size: 14.5px; }
+
+        .section-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            flex-wrap: wrap; gap: 12px; margin: 28px 0 16px;
+        }
+        .section-title { font-size: 20px; font-weight: 700; color: var(--gold-light); }
+        .section-sub { font-size: 13.5px; color: var(--text-muted); }
+
+        /* Cards & Grids */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            margin-bottom: 24px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        /* Client Strategy Module Styles */
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--gold-light); margin-bottom: 6px; }
+        select, input[type="range"] { width: 100%; }
+        select {
+            background: rgba(13, 22, 41, 0.9);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .kpi-box {
+            background: rgba(13, 22, 41, 0.78);
+            border: 1px solid rgba(197, 155, 39, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .kpi-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--gold-light); margin: 4px 0; }
+        .kpi-note { font-size: 12.5px; color: #cbd5e1; }
+
+        .checklist-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 10px 12px;
+            background: rgba(13, 22, 41, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 9px;
+            margin-bottom: 8px;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .checklist-item input { margin-top: 4px; accent-color: var(--gold); }
+
+        /* CRM Pipeline Horizontal Flow */
+        .pipeline-track {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 20px;
+        }
+        @media (max-width: 1080px) { .pipeline-track { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 600px) { .pipeline-track { grid-template-columns: 1fr; } }
+
+        .stage-card {
+            background: var(--bg-card); border: 1px solid var(--border-glass);
+            border-radius: 14px; padding: 15px; cursor: pointer; transition: all 0.2s;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .stage-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+        .stage-card.active {
+            background: linear-gradient(160deg, rgba(197, 155, 39, 0.18), rgba(20, 31, 53, 0.95));
+            border-color: var(--gold);
+            box-shadow: 0 8px 24px rgba(197, 155, 39, 0.18);
+        }
+        .stage-num {
+            font-size: 11px; font-weight: 800; text-transform: uppercase;
+            color: var(--gold-light); margin-bottom: 6px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .stage-sla {
+            background: rgba(13, 22, 41, 0.8); padding: 2px 6px;
+            border-radius: 5px; font-size: 10.5px; color: var(--text-muted);
+        }
+        .stage-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+        .stage-conv { font-size: 12px; color: var(--emerald); font-weight: 600; }
+
+        .stage-detail-box {
+            background: var(--bg-card); border: 1px solid var(--gold);
+            border-radius: 16px; padding: 24px; margin-bottom: 32px;
+        }
+        .detail-top {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            padding-bottom: 14px; margin-bottom: 18px;
+        }
+        .detail-title { font-size: 18px; font-weight: 700; color: var(--gold-light); }
+        .detail-badge {
+            background: var(--gold-dim); border: 1px solid var(--border-glass);
+            color: var(--gold-light); padding: 5px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+        }
+        .detail-col {
+            background: rgba(13, 22, 41, 0.72); border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 12px; padding: 15px;
+        }
+        .detail-col-title {
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.5px; color: var(--gold-light); margin-bottom: 10px;
+        }
+        .detail-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--text-muted); }
+        .detail-list li { position: relative; padding-left: 15px; }
+        .detail-list li::before { content: '•'; position: absolute; left: 0; color: var(--gold); font-weight: bold; }
+        .script-quote {
+            font-size: 13.5px; color: #e2e8f0; font-style: italic;
+            background: rgba(197, 155, 39, 0.08); border-left: 3px solid var(--gold);
+            padding: 12px 14px; border-radius: 6px;
+        }
+
+        /* Table */
+        .table-card {
+            background: var(--bg-card); border: 1px solid var(--border-glass);
+            border-radius: 16px; overflow: hidden; margin-bottom: 28px;
+        }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 980px; }
+        th, td { padding: 16px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.14); vertical-align: top; }
+        thead th {
+            background: rgba(13, 22, 41, 0.94); font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+            color: var(--gold-light); border-bottom: 1px solid var(--border-glass);
+        }
+        .obj-quote { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+        .obj-tag {
+            display: inline-block; background: var(--amber-dim); color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600;
+        }
+        .root-cause { font-size: 13px; color: var(--text-muted); }
+        .script-box {
+            font-size: 13.5px; color: #f1f5f9; background: rgba(13, 22, 41, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.18); padding: 12px 14px; border-radius: 10px;
+        }
+        .copy-btn {
+            margin-top: 8px; background: var(--gold-dim); border: 1px solid var(--border-glass);
+            color: var(--gold-light); padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+        }
+        .copy-btn:hover { background: var(--gold); color: #0a1120; }
+        .proof-pill {
+            font-size: 13px; color: #6ee7b7; background: var(--emerald-dim);
+            border: 1px solid rgba(16, 185, 129, 0.28); padding: 10px 12px; border-radius: 10px;
+        }
+
+        @media print {
+            body { background: #fff !important; color: #111 !important; }
+            header, .no-print, .copy-btn { display: none !important; }
+            .module-view { display: block !important; page-break-after: always; }
+            .card, .stage-card, .stage-detail-box, .table-card, .detail-col, .script-box, .kpi-box {
+                background: #fff !important; color: #111 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="brand">
+            <div class="brand-badge">EA</div>
+            <div>
+                <div class="brand-title" data-i18n="brandTitle">VIP Education Advisory Suite</div>
+                <div class="brand-sub" data-i18n="brandSub">Портал стратегии семьи + CRM-воронка и скрипты консультанта · 2026–2027</div>
+            </div>
+        </div>
+        <div class="header-actions no-print">
+            <div class="mode-switcher">
+                <button type="button" class="mode-btn active" id="btnModeClient" onclick="switchMode('client')" data-i18n="tabClient">1. Стратегия для семьи (B2C)</button>
+                <button type="button" class="mode-btn" id="btnModeCrm" onclick="switchMode('crm')" data-i18n="tabCrm">2. CRM-воронка и скрипты (Ops)</button>
+            </div>
+            <button type="button" class="lang-toggle" onclick="toggleLang()">EN / RU</button>
+            <button type="button" class="btn-outline" onclick="window.print()" data-i18n="printBtn">PDF / Печать</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ==================== MODULE 1: CLIENT STRATEGY PORTAL ==================== -->
+    <div id="module-client" class="module-view active">
+        <section class="hero">
+            <span class="hero-tag" data-i18n="cTag">VIP Client Strategy & Admissions Roadmap</span>
+            <h1 data-i18n="cTitle">Персональная стратегия поступления за рубеж (2026–2027)</h1>
+            <p data-i18n="cDesc">Интерактивный инструмент для диагностической встречи с семьей: моделирование бюджета обучения и проживания, визовый трек по регионам и чек-лист подготовки досье абитуриента.</p>
+        </section>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="section-title" style="margin-bottom: 14px;" data-i18n="calcTitle">Параметры профиля и региона</h3>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="lblRegion">Приоритетный регион поступления</label>
+                    <select id="regionSelect" onchange="updateStrategy()">
+                        <option value="uk">Великобритания (Russell Group / Foundation + Bachelor)</option>
+                        <option value="us">США (Top-50 Universities / Liberal Arts + F-1 Visa)</option>
+                        <option value="hk">Гонконг и Сингапур (HKU, HKUST, NUS, NTU)</option>
+                        <option value="cn">Китай (C9 League / English-Taught Tracks)</option>
+                        <option value="eu">Европа (Нидерланды / Германия / Ирландия)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="lblLevel">Ступень образования</label>
+                    <select id="levelSelect" onchange="updateStrategy()">
+                        <option value="ug">Бакалавриат (после 11 класса)</option>
+                        <option value="pg">Магистратура (1–2 года)</option>
+                        <option value="hs">Частная школа / A-Level / IB (14–17 лет)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="lblGrant">Целевой сценарий финансирования</label>
+                    <select id="grantSelect" onchange="updateStrategy()">
+                        <option value="full">100% самофинансирование (максимальный выбор вузов)</option>
+                        <option value="merit">Merit-стипендия 20–40% (высокий GPA + IELTS 7.0+)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title" style="margin-bottom: 14px;" data-i18n="resTitle">Финансовый и визовый прогноз (1 год)</h3>
+                <div class="grid-2" style="margin-bottom: 14px;">
+                    <div class="kpi-box">
+                        <div class="kpi-label" data-i18n="kpiBudget">Обучение + проживание / год</div>
+                        <div class="kpi-val" id="kpiBudgetVal">$48,000 – $62,000</div>
+                        <div class="kpi-note" id="kpiBudgetNote">Включая кампус, страховку и сборы</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label" data-i18n="kpiVisa">Визовый трек и одобрение</div>
+                        <div class="kpi-val" id="kpiVisaVal" style="color: var(--emerald);">92% · UKVI</div>
+                        <div class="kpi-note" id="kpiVisaNote">Выписка со счета за 28 дней до подачи</div>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-label" data-i18n="kpiTrack">Академический маршрут и дедлайны</div>
+                    <div class="kpi-note" id="kpiTrackText" style="margin-top: 6px; font-size: 13.5px; color: var(--text-main);"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="section-title" style="margin-bottom: 12px;" data-i18n="chkTitle">Чек-лист подготовки досье VIP-абитуриента</h3>
+            <div class="grid-2" id="checklistContainer"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODULE 2: CRM PIPELINE & OBJECTION PLAYBOOK ==================== -->
+    <div id="module-crm" class="module-view">
+        <section class="hero">
+            <span class="hero-tag" data-i18n="heroTag">Advisory Operations & Client Relations Architecture</span>
+            <h1 data-i18n="heroTitle">Воронка сопровождения VIP-клиента: от первого звонка до зачисления</h1>
+            <p data-i18n="heroDesc">Операционный стандарт старшего консультанта по зарубежному образованию: 6 этапов CRM-воронки (Bitrix24 / amoCRM) с контролем SLA, критериями квалификации и скриптами закрытия ключевых возражений родителей.</p>
+        </section>
+
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" data-i18n="sec1Title">1. Архитектура этапов CRM-воронки</h2>
+                <p class="section-sub" data-i18n="sec1Sub">Нажмите на любой этап ниже, чтобы открыть регламент действий консультанта, поля CRM и речевой модуль</p>
+            </div>
+        </div>
+
+        <div class="pipeline-track" id="pipelineTrack"></div>
+        <div class="stage-detail-box" id="stageDetailBox"></div>
+
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" data-i18n="sec2Title">2. Матрица отработки 5 главных возражений родителей (2026–2027)</h2>
+                <p class="section-sub" data-i18n="sec2Sub">Методология: Присоединение -> Снятие скрытого страха -> Факты и кейсы 2026 года -> Закрытие на следующий шаг</p>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;" data-i18n="thObj">Возражение клиента</th>
+                            <th style="width: 21%;" data-i18n="thRoot">Истинный барьер / Страх</th>
+                            <th style="width: 35%;" data-i18n="thScript">Скрипт ответа консультанта (B2C VIP)</th>
+                            <th style="width: 22%;" data-i18n="thProof">Аргумент / Артефакт доверия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="objectionsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    let lang = 'ru';
+    let activeStageIdx = 0;
+
+    function switchMode(mode) {
+        document.getElementById('module-client').classList.toggle('active', mode === 'client');
+        document.getElementById('module-crm').classList.toggle('active', mode === 'crm');
+        document.getElementById('btnModeClient').classList.toggle('active', mode === 'client');
+        document.getElementById('btnModeCrm').classList.toggle('active', mode === 'crm');
+    }
+
+    const strategyMatrix = {
+        uk: {
+            budget: ["£36,000 – £48,000", "£28,000 – £38,000"],
+            visa: "92% · UK Student Visa",
+            visaNote: "Заморозка средств на счете за 28 дней до подачи; биометрия в визовом центре.",
+            track: "После 11 классов РФ обязателен 1 год International Foundation (UCAS/прямая подача до января–марта), далее 3 года бакалавриата."
+        },
+        us: {
+            budget: ["$65,000 – $88,000", "$45,000 – $65,000"],
+            visa: "Третья страна · F-1",
+            visaNote: "Запись на интервью F-1 в Астане/Ташкенте/Ереване; закладывать 2–3 мес. на возможную админпроверку.",
+            track: "Прямое поступление на 1 курс (Common App). Early Decision/Action — 1–15 ноября, Regular Decision — 1–15 января."
+        },
+        hk: {
+            budget: ["$28,000 – $38,000", "$18,000 – $26,000"],
+            visa: "98% · e-Visa через вуз",
+            visaNote: "Университет выступает визовым спонсором; оформление дистанционно без выезда в консульство.",
+            track: "Прямое поступление после 11 класса при высоком среднем балле (4.7+) и IELTS 6.5+. Основной раунд: ноябрь–январь."
+        },
+        cn: {
+            budget: ["$12,000 – $22,000", "$6,000 – $14,000"],
+            visa: "99% · Виза X1",
+            visaNote: "Выдача приглашения JW201/JW202 вузом; виза вклеивается в визовом центре РФ за 4–5 рабочих дней.",
+            track: "Программы на английском или 1 год языкового предвуза (HSK 4–5). Прием документов: с ноября по май."
+        },
+        eu: {
+            budget: ["€18,000 – €32,000", "€14,000 – €24,000"],
+            visa: "90% · National D",
+            visaNote: "Блокированный счет (Германия ~€11,904/год) или подтверждение спонсорства.",
+            track: "В Нидерландах и Ирландии доступен Foundation или прямой трек (в зависимости от вуза); дедлайны 15 января – 1 мая."
+        }
+    };
+
+    const checklistItems = {
+        ru: [
+            "Академический транскрипт оценок за последние 2–3 года (GPA)",
+            "Сертификат IELTS Academic / TOEFL iBT / Duolingo English Test",
+            "Мотивационное письмо (Personal Statement / Statement of Purpose)",
+            "2 рекомендательных письма от профильных преподавателей",
+            "Портфолио олимпиад, волонтерских и исследовательских проектов",
+            "Банковская справка о наличии средств (Financial Proof) под визовые правила"
+        ],
+        en: [
+            "Official Academic Transcripts for the past 2–3 years (GPA calculation)",
+            "IELTS Academic / TOEFL iBT / Duolingo English Test score report",
+            "Personal Statement / Statement of Purpose tailored to target majors",
+            "2 Academic Recommendation Letters from subject teachers",
+            "Portfolio of olympiads, leadership, and research projects",
+            "Compliant Bank Statement (Financial Proof) aligned with visa rules"
+        ]
+    };
+
+    function updateStrategy() {
+        const reg = document.getElementById('regionSelect').value;
+        const grant = document.getElementById('grantSelect').value;
+        const data = strategyMatrix[reg];
+        document.getElementById('kpiBudgetVal').textContent = grant === 'merit' ? data.budget[1] : data.budget[0];
+        document.getElementById('kpiVisaVal').textContent = data.visa;
+        document.getElementById('kpiVisaNote').textContent = data.visaNote;
+        document.getElementById('kpiTrackText').textContent = data.track;
+    }
+
+    function renderChecklist() {
+        const cont = document.getElementById('checklistContainer');
+        cont.innerHTML = checklistItems[lang].map((item, i) => `
+            <label class="checklist-item">
+                <input type="checkbox" ${i < 2 ? 'checked' : ''}>
+                <span>${item}</span>
+            </label>
+        `).join('');
+    }
+
+    const uiText = {
+        ru: {
+            brandTitle: "VIP Education Advisory Suite",
+            brandSub: "Портал стратегии семьи + CRM-воронка и скрипты консультанта · 2026–2027",
+            tabClient: "1. Стратегия для семьи (B2C)",
+            tabCrm: "2. CRM-воронка и скрипты (Ops)",
+            printBtn: "PDF / Печать",
+            cTag: "VIP Client Strategy & Admissions Roadmap",
+            cTitle: "Персональная стратегия поступления за рубеж (2026–2027)",
+            cDesc: "Интерактивный инструмент для диагностической встречи с семьей: моделирование бюджета обучения и проживания, визовый трек по регионам и чек-лист подготовки досье абитуриента.",
+            calcTitle: "Параметры профиля и региона",
+            lblRegion: "Приоритетный регион поступления",
+            lblLevel: "Ступень образования",
+            lblGrant: "Целевой сценарий финансирования",
+            resTitle: "Финансовый и визовый прогноз (1 год)",
+            kpiBudget: "Обучение + проживание / год",
+            kpiVisa: "Визовый трек и одобрение",
+            kpiTrack: "Академический маршрут и дедлайны",
+            chkTitle: "Чек-лист подготовки досье VIP-абитуриента",
+            heroTag: "Advisory Operations & Client Relations Architecture",
+            heroTitle: "Воронка сопровождения VIP-клиента: от первого звонка до зачисления",
+            heroDesc: "Операционный стандарт старшего консультанта по зарубежному образованию: 6 этапов CRM-воронки (Bitrix24 / amoCRM) с контролем SLA, критериями квалификации и скриптами закрытия ключевых возражений родителей.",
+            sec1Title: "1. Архитектура этапов CRM-воронки",
+            sec1Sub: "Нажмите на любой этап ниже, чтобы открыть регламент действий консультанта, поля CRM и речевой модуль",
+            sec2Title: "2. Матрица отработки 5 главных возражений родителей (2026–2027)",
+            sec2Sub: "Методология: Присоединение -> Снятие скрытого страха -> Факты и кейсы 2026 года -> Закрытие на следующий шаг",
+            thObj: "Возражение клиента",
+            thRoot: "Истинный барьер / Страх",
+            thScript: "Скрипт ответа консультанта (B2C VIP)",
+            thProof: "Аргумент / Артефакт доверия",
+            colActions: "Действия консультанта",
+            colCrm: "Обязательные поля и артефакты CRM",
+            colScript: "Ключевой речевой модуль / Переход",
+            copyBtn: "Скопировать скрипт",
+            copiedBtn: "Скопировано!"
+        },
+        en: {
+            brandTitle: "VIP Education Advisory Suite",
+            brandSub: "Family Strategy Portal + Advisory CRM Pipeline & Scripts · 2026–2027",
+            tabClient: "1. Family Strategy (B2C)",
+            tabCrm: "2. CRM Pipeline & Scripts (Ops)",
+            printBtn: "PDF / Print",
+            cTag: "VIP Client Strategy & Admissions Roadmap",
+            cTitle: "Personalized International Admissions Strategy (2026–2027)",
+            cDesc: "Interactive diagnostic tool for family consultations: tuition & living budget modeling, regional visa benchmarks, and applicant dossier checklist.",
+            calcTitle: "Profile & Destination Parameters",
+            lblRegion: "Priority Destination Region",
+            lblLevel: "Academic Degree Level",
+            lblGrant: "Funding Scenario",
+            resTitle: "Annual Financial & Visa Forecast",
+            kpiBudget: "Tuition + Living / Year",
+            kpiVisa: "Visa Track & Approval Rate",
+            kpiTrack: "Academic Pathway & Deadlines",
+            chkTitle: "VIP Applicant Dossier Checklist",
+            heroTag: "Advisory Operations & Client Relations Architecture",
+            heroTitle: "VIP Client Journey Pipeline: From First Call to Enrollment",
+            heroDesc: "Standard Operating Procedure (SOP) for Senior Education Advisors: a 6-stage CRM pipeline (Bitrix24 / amoCRM) with SLA benchmarks, qualification gates, and objection-handling playbooks.",
+            sec1Title: "1. CRM Pipeline Stage Architecture",
+            sec1Sub: "Select any pipeline stage below to inspect advisor SOPs, CRM fields, and transition scripts",
+            sec2Title: "2. Top 5 Parent Objections Playbook (2026–2027)",
+            sec2Sub: "Framework: Empathy & Alignment -> Root Fear Diagnosis -> 2026 Regulatory Facts -> Next-Step Close",
+            thObj: "Client Objection",
+            thRoot: "Underlying Fear / Barrier",
+            thScript: "Senior Advisor Response Script (VIP B2C)",
+            thProof: "Proof Point / Trust Asset",
+            colActions: "Advisor SOP & Actions",
+            colCrm: "Mandatory CRM Fields & Deliverables",
+            colScript: "Core Transition Script",
+            copyBtn: "Copy Script",
+            copiedBtn: "Copied!"
+        }
+    };
+
+    const stagesData = {
+        ru: [
+            {
+                num: "Этап 01", sla: "SLA: < 15 мин", name: "Новый лид и первичный контакт", conv: "Конверсия в квалификацию: 78%",
+                goal: "Цель: перехватить инициативу в первые 15 минут, зафиксировать исходный запрос и перевести диалог в 10-минутный квалификационный созвон.",
+                actions: [
+                    "Обработка заявки с сайта, Telegram или рекомендации в течение 15 минут.",
+                    "Первичная сверка базовых параметров: возраст/класс ребенка, целевой год старта (2026 или 2027), гражданство.",
+                    "Отправка визитки старшего консультанта и согласование слота для звонка."
+                ],
+                crm: ["Источник лида (Рекомендация / Мероприятие / Сайт)", "Ступень: Бакалавриат / Магистратура / Школа", "Предполагаемый год поступления (Intake)", "Задача в CRM: «Квалификационный звонок»"],
+                script: "«Добрый день, [Имя]! Вижу ваш запрос по поступлению в [Страна/Регион] на 2027 год. Чтобы я сразу подготовил релевантные кейсы по нашему профилю и визовой практике, давайте созвонимся на 10 минут сегодня в 16:00 или 18:30?»"
+            },
+            {
+                num: "Этап 02", sla: "SLA: 24 часа", name: "Квалификация бюджета и профиля (BANT)", conv: "Конверсия в диагностику: 64%",
+                goal: "Цель: отсечь нецелевые запросы, подтвердить финансовую емкость семьи и продать ценность диагностики с участием обоих родителей и абитуриента.",
+                actions: [
+                    "Мягкая проверка бюджета семьи (ориентир от $25k–$50k+/год либо высокий профиль под merit-гранты).",
+                    "Оценка текущего GPA (выписка оценок за последние 2 года) и уровня английского.",
+                    "Обязательное вовлечение обоих лиц, принимающих решение (ЛПР)."
+                ],
+                crm: ["Бюджетный сегмент: до $25k / $25–50k / $50k+", "Текущий GPA и уровень языка (B1 / B2 / C1)", "Наличие ВНЖ/второго гражданства", "Артефакт: отправлен чек-лист подготовки"],
+                script: "«Для ориентира: год обучения и проживания в рейтинговых вузах Великобритании или Азии составляет от £35–45 тыс. или $30–45 тыс., а в США — от $65 тыс. Насколько этот диапазон комфортен для семейного бюджета?»"
+            },
+            {
+                num: "Этап 03", sla: "SLA: 3–5 дней", name: "Диагностическая встреча (Аудит)", conv: "Конверсия в презентацию: 72%",
+                goal: "Цель: провести 45-минутный разбор профиля, выявить академические пробелы (например, Foundation для UK) и назначить презентацию персональной дорожной карты.",
+                actions: [
+                    "Проведение структурированного интервью (Zoom / офис) с абитуриентом и родителями.",
+                    "Экспресс-оценка конкурентоспособности профиля (GPA, олимпиады, портфолио).",
+                    "Фиксация договоренности о встрече через 3–4 дня для разбора стратегии."
+                ],
+                crm: ["Заполнена карта диагностики (Сильные стороны / Риски)", "Выбраны 2 приоритетных региона сравнения", "Загружены сканы табеля оценок", "Назначена дата «Презентации стратегии»"],
+                script: "«По итогам нашей встречи я вижу отличную базу по математике и английскому B2, но для Великобритании с российским аттестатом нам обязательно нужно заложить год International Foundation. К четвергу я подготовлю 3 сценария вузов — обсудим в 19:00?»"
+            },
+            {
+                num: "Этап 04", sla: "SLA: 2–3 дня", name: "Презентация стратегии и оффера", conv: "Конверсия в договор: 55%",
+                goal: "Цель: презентовать персональный Roadmap (список вузов Reach/Target/Safety, таймлайн экзаменов, смету), отработать возражения и обосновать VIP-пакет.",
+                actions: [
+                    "Демонстрация персональной матрицы вузов и графика дедлайнов.",
+                    "Презентация пакетов сопровождения (Standard / VIP Full-Cycle).",
+                    "Отработка возражений по стоимости, визам и срокам на кейсах 2025–2026 гг."
+                ],
+                crm: ["Сформировано и отправлено КП (PDF-стратегия)", "Зафиксирован выбранный тариф сопровождения", "Статус отработки возражений в карточке", "Запрошены реквизиты плательщика"],
+                script: "«Вы получаете проектное управление поступлением в 7 университетов с двойной проверкой эссе, подготовкой к интервью и полным визовым сопровождением до вылета. Чтобы забронировать места на экзамены и подать заявки в первую волну, стартуем на этой неделе?»"
+            },
+            {
+                num: "Этап 05", sla: "SLA: 48 часов", name: "Согласование договора и оплата", conv: "Конверсия в старт: 94%",
+                goal: "Цель: оперативно провести согласование договора, подтвердить оплату и провести приветственный Handover с академическим куратором.",
+                actions: [
+                    "Подготовка договора с прозрачной фиксацией этапов, количества вузов и гарантий.",
+                    "Сопровождение подписания (ЭДО / скан-обмен) и контроль поступления платежа.",
+                    "Проведение 15-минутной встречи-передачи с академическим куратором."
+                ],
+                crm: ["Договор подписан и прикреплен к сделке", "Оплата подтверждена (100% или 1-й транш)", "Назначен ответственный куратор", "Создан общий чат семьи в Telegram/WhatsApp"],
+                script: "«Оплата поступила, спасибо за доверие! Я уже передал карту диагностики вашему старшему академическому куратору [Имя]. Завтра в 17:00 проведем короткий установочный созвон на троих и откроем доступ к трекеру дедлайнов.»"
+            },
+            {
+                num: "Этап 06", sla: "Цикл: 6–18 мес.", name: "VIP-сопровождение до зачисления и визы", conv: "NPS: 92% · Рекомендации",
+                goal: "Цель: довести студента до Unconditional Offer, одобренной студенческой визы, заселения в кампус и запросить рекомендацию.",
+                actions: [
+                    "Еженедельный статус-отчет родителям в чате по прогрессу (экзамены, эссе, заявки).",
+                    "Контроль получения офферов, внесение депозита и сбор банковских выписок для визы.",
+                    "Брифинг перед вылетом (Pre-departure) и запрос отзыва / рекомендации."
+                ],
+                crm: ["Статусы заявок по вузам (Submitted / Offer / Unconditional)", "Чек-лист визового досье и дата биометрии", "Статус визы: Approved + бронь резиденции", "Триггер: запрос рекомендации / апселл"],
+                script: "«Поздравляю с получением студенческой визы и финального подтверждения от [Университет]! Мы подготовили памятку по адаптации в кампусе. Будем искренне признательны, если поделитесь впечатлением о нашей совместной работе.»"
+            }
+        ],
+        en: [
+            {
+                num: "Stage 01", sla: "SLA: < 15 min", name: "New Lead & Initial Outreach", conv: "Qualification Rate: 78%",
+                goal: "Objective: Respond within 15 minutes, capture core intake details, and transition from text messaging to a 10-minute qualification call.",
+                actions: ["Process inbound inquiry within 15 minutes.", "Verify student grade, target intake (2026/2027), and passport status.", "Share Senior Advisor credentials and book discovery call."],
+                crm: ["Lead Source", "Target Degree Level", "Target Intake Year", "CRM Task: '10-Min Qualification Call'"],
+                script: "“Hello [Name]! I reviewed your inquiry regarding [Country/Region] admissions for 2027. To prepare relevant case studies and visa benchmarks, would a quick 10-minute call today at 4:00 PM or 6:30 PM work?”"
+            },
+            {
+                num: "Stage 02", sla: "SLA: 24 hrs", name: "Budget & Profile Qualification (BANT)", conv: "Diagnostic Booking: 64%",
+                goal: "Objective: Filter non-viable inquiries, confirm family budget capacity, and secure attendance of both parents + student for the audit.",
+                actions: ["Benchmark family budget ($25k–$50k+/yr or merit-scholarship profile).", "Evaluate current GPA and English proficiency.", "Confirm both decision-makers attend the diagnostic session."],
+                crm: ["Budget Tier (<$25k / $25–50k / $50k+)", "Current GPA & English Level", "Second Passport / Residency Status", "Pre-diagnostic checklist sent"],
+                script: "“For context, annual tuition and living costs at top UK or Asian universities range from £35–45k or $30–45k, and $65k+ in the US. Does this align with your family's budget?”"
+            },
+            {
+                num: "Stage 03", sla: "SLA: 3–5 days", name: "Diagnostic Audit Session", conv: "Strategy Presentation: 72%",
+                goal: "Objective: Conduct a 45-minute academic audit, identify credential gaps (e.g., UK Foundation), and book the roadmap presentation.",
+                actions: ["Run a 45-minute Zoom/in-person audit with parents and student.", "Assess competitiveness across GPA, olympiads, and test readiness.", "Schedule Strategy Presentation 3–4 days out."],
+                crm: ["Diagnostic Scorecard completed", "2 priority destination regions selected", "Transcripts uploaded to CRM", "Strategy Presentation invite locked"],
+                script: "“Based on today's audit, you have strong STEM grades and B2 English, though UK universities require a 1-year Foundation pathway. By Thursday I will prepare 3 tailored scenarios—shall we review at 7:00 PM?”"
+            },
+            {
+                num: "Stage 04", sla: "SLA: 2–3 days", name: "Strategy & Offer Presentation", conv: "Contract Close Rate: 55%",
+                goal: "Objective: Present the custom Reach/Target/Safety matrix, test timeline, and budget, resolve objections, and close on VIP mentorship.",
+                actions: ["Present curated university shortlist and milestone roadmap.", "Walk through Standard vs. VIP Full-Cycle packages.", "Handle fee, visa, and timeline objections."],
+                crm: ["Custom PDF Strategy Proposal delivered", "Selected advisory package logged", "Objection status updated", "Billing details requested"],
+                script: "“You are getting end-to-end project management across 7 universities—dual essay editing, interview prep, and full visa compliance through departure. Shall we initiate onboarding this week?”"
+            },
+            {
+                num: "Stage 05", sla: "SLA: 48 hrs", name: "Contracting & Onboarding Handover", conv: "Activation Rate: 94%",
+                goal: "Objective: Finalize agreement execution, confirm initial payment, and execute a seamless handover to the Senior Academic Mentor.",
+                actions: ["Issue agreement specifying deliverables and guarantees.", "Confirm signature and initial payment tranche.", "Host a 15-minute 3-way kickoff call with Academic Mentor."],
+                crm: ["Signed agreement uploaded", "Initial payment verified", "Lead Academic Mentor assigned", "Dedicated family Telegram/WhatsApp chat created"],
+                script: "“Payment is confirmed—thank you for your trust! I have shared your diagnostic brief with your Senior Academic Mentor, [Name]. Tomorrow at 5:00 PM we will hold a brief 3-way kickoff call.”"
+            },
+            {
+                num: "Stage 06", sla: "Cycle: 6–18 mos.", name: "VIP Mentorship Through Visa & Enrollment", conv: "Client NPS: 92% · Referrals",
+                goal: "Objective: Guide student to Unconditional Offer, approved student visa, and campus housing, then capture a referral.",
+                actions: ["Provide weekly structured progress updates to parents.", "Manage offer selection, deposit, bank statement compliance, and visa filing.", "Conduct pre-departure briefing and request referral."],
+                crm: ["Per-university status tracker", "Visa compliance checklist & biometrics date", "Visa Approved + Accommodation confirmed", "Trigger: Referral request / sibling pipeline"],
+                script: "“Congratulations on your approved student visa and final enrollment confirmation from [University]! We would be grateful if you could share a brief review of our work together.”"
+            }
+        ]
+    };
+
+    const objectionsData = {
+        ru: [
+            {
+                quote: "«Сейчас гражданам РФ вообще не дают студенческие визы, мы только потеряем время и деньги»",
+                tag: "Визовый страх",
+                root: "Смешение новостного фона по туристическим визам (Шенген/США) с реальной статистикой студенческих виз.",
+                script: "«Понимаю ваше беспокойство — смешивать туристические визы со студенческими действительно опасно. В США сейчас нужно закладывать выезд на интервью в третью страну, но в Великобритании одобрение студенческих виз по корректному пакету превышает 90%, а в Гонконге, Сингапуре и Китае студенческая виза оформляется дистанционно по спонсорству вуза с одобрением 98–99%. Поэтому мы формируем портфель из 2 юрисдикций, чтобы гарантировать вылет.»",
+                proof: "Статистика одобрений 2025–2026 по странам + стратегия «2 юрисдикции в одном портфеле»."
+            },
+            {
+                quote: "«Ваше сопровождение стоит дорого — мы сами заполним анкеты на сайтах вузов»",
+                tag: "Ценность vs Цена",
+                root: "Восприятие услуги как «технического заполнения форм», непонимание цены ошибки (потерянный год или отказ в визе).",
+                script: "«Если задача сводится только к загрузке сканов в портал — с этим действительно можно справиться самостоятельно. Наша работа начинается там, где решается судьба оффера и бюджета: позиционирование профиля в эссе, подбор программ с Merit-грантами (которые часто окупают наши услуги в 2–3 раза) и выверка банковских документов для визы, где одна неточность в выписке приводит к потере целого учебного года.»",
+                proof: "Расчет ROI: средняя стипендия клиентов ($5,000–$15,000/год) перекрывает чек сопровождения."
+            },
+            {
+                quote: "«А если ребенок не сдаст IELTS / TOEFL вовремя или не доберет нужный балл?»",
+                tag: "Академический риск",
+                root: "Страх срыва дедлайнов и сгорания оплаченного контракта, если языковой экзамен затянется.",
+                script: "«Мы закладываем под это тройную страховку на старте. Во-первых, в 80% вузов США, UK и Азии мы получаем условный оффер (Conditional Offer) еще ДО сдачи IELTS — сертификат досылается позже. Во-вторых, в портфеле есть вузы, принимающие Duolingo English Test онлайн из дома. В-третьих, при необходимости переводим студента на интегрированный языковой модуль при вузе без потери года.»",
+                proof: "Матрица вузов с Conditional Offer + опции Duolingo / Pre-sessional English."
+            },
+            {
+                quote: "«Мы пока не готовы начинать, давайте вернемся к этому вопросу через полгода»",
+                tag: "Откладывание решения",
+                root: "Иллюзия, что поступление за рубеж работает по графику российских вузов (летом после ЕГЭ).",
+                script: "«Важно учитывать календарь зарубежных приемных комиссий: в топ-вузы США, Великобритании и Гонконга дедлайны первой волны закрываются уже в ноябре–январе — за 8–10 месяцев до начала учебы. Если стартовать через полгода, не останется времени на пересдачу языка и сильные эссе. Сейчас оптимально зафиксировать стратегию и закрыть экзамены в спокойном режиме.»",
+                proof: "Визуальный календарь дедлайнов (Early Action / UCAS / Main Round)."
+            },
+            {
+                quote: "«Ребенок еще в 10 классе и не определился со специальностью — рано обращаться к консультантам»",
+                tag: "Ранняя стадия",
+                root: "Непонимание, что за 1.5–2 года до выпуска формируется база (GPA, профильные предметы, олимпиады, портфолио).",
+                script: "«Наоборот, 10 класс — это золотое окно возможностей с минимальным стрессом и максимальными шансами на стипендии. В 11 классе времени хватает только на упаковку того, что уже есть, а в 10 классе мы проводим профориентацию, выстраиваем профиль проектов, подтягиваем GPA и закрываем языковой экзамен заранее — без ночных авралов в выпускном классе.»",
+                proof: "Дорожная карта подготовки для 10 класса (Pre-Admissions Track)."
+            }
+        ],
+        en: [
+            {
+                quote: "“Student visas are practically impossible to get right now—we will just waste time and money”",
+                tag: "Visa Anxiety",
+                root: "Conflating tourist visa headlines with university-sponsored student visa approval rates.",
+                script: "“Media headlines often blur tourist and student visa realities. While US F-1 applicants plan for third-country interviews, UK student visa approvals exceed 90%, and Hong Kong, Singapore, and China process university-sponsored visas remotely with 98–99% approval rates. That is why we hedge risk by building a two-jurisdiction portfolio.”",
+                proof: "2025–2026 visa approval benchmarks + 'Two-Jurisdiction Risk Hedge'."
+            },
+            {
+                quote: "“Your advisory fee is expensive—we can fill out the online university forms ourselves”",
+                tag: "Value vs. Price",
+                root: "Viewing mentorship as clerical form-filling rather than strategic positioning and compliance.",
+                script: "“If the process were simply uploading PDFs, doing it yourself would make sense. Our value lies where offers and scholarships are won: positioning the student's narrative, targeting merit awards saving $5,000–$15,000/yr, and auditing visa bank statements where a single error costs an entire academic year.”",
+                proof: "ROI Benchmark: Average merit scholarship secured ($5k–$15k/yr) exceeds advisory fee."
+            },
+            {
+                quote: "“What if our child doesn't pass IELTS / TOEFL on time or misses the target score?”",
+                tag: "Academic Risk",
+                root: "Fear of missing deadlines if language testing is delayed.",
+                script: "“We build a triple safety net from day one. First, over 80% of universities issue Conditional Offers before you submit IELTS. Second, we include universities accepting the at-home Duolingo English Test. Third, integrated pre-sessional language pathways preserve the exact same intake date.”",
+                proof: "List of Conditional Offer universities + Duolingo / Pre-sessional pathways."
+            },
+            {
+                quote: "“We aren't ready to start yet—let's revisit this in six months”",
+                tag: "Procrastination",
+                root: "Assuming international admissions follow domestic summer timelines rather than 8–10 month advance cycles.",
+                script: "“Priority deadlines for top US, UK, and Hong Kong universities close between November and January—8 to 10 months prior to enrollment. Waiting six months compresses test retakes and essay drafting. Starting now lets your child prepare calmly ahead of senior year.”",
+                proof: "Admissions Deadline Calendar (Early Action / UCAS / Main Round)."
+            },
+            {
+                quote: "“Our child is still in Grade 10 and undecided on a major—it's too early for an advisor”",
+                tag: "Early Stage",
+                root: "Not realizing GPA trajectory and extracurricular impact are built 18–24 months before applying.",
+                script: "“Grade 10 is the highest-leverage window with the least stress and highest scholarship odds. In Grade 11, we only package existing achievements; in Grade 10, we run career diagnostics, build projects, protect GPA, and clear IELTS early.”",
+                proof: "Grade 10 Pre-Admissions Roadmap + merit scholarship case studies."
+            }
+        ]
+    };
+
+    function toggleLang() {
+        lang = lang === 'ru' ? 'en' : 'ru';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (uiText[lang][key]) el.textContent = uiText[lang][key];
+        });
+        renderChecklist();
+        renderPipeline();
+        renderStageDetail(activeStageIdx);
+        renderObjections();
+    }
+
+    function renderPipeline() {
+        const track = document.getElementById('pipelineTrack');
+        track.innerHTML = stagesData[lang].map((st, idx) => `
+            <div class="stage-card ${idx === activeStageIdx ? 'active' : ''}" onclick="selectStage(${idx})">
+                <div>
+                    <div class="stage-num"><span>${st.num}</span><span class="stage-sla">${st.sla}</span></div>
+                    <div class="stage-name">${st.name}</div>
+                </div>
+                <div class="stage-conv">${st.conv}</div>
+            </div>
+        `).join('');
+    }
+
+    function selectStage(idx) {
+        activeStageIdx = idx;
+        renderPipeline();
+        renderStageDetail(idx);
+    }
+
+    function renderStageDetail(idx) {
+        const st = stagesData[lang][idx];
+        const t = uiText[lang];
+        document.getElementById('stageDetailBox').innerHTML = `
+            <div class="detail-top">
+                <div>
+                    <div class="detail-title">${st.num}: ${st.name}</div>
+                    <div style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">${st.goal}</div>
+                </div>
+                <div class="detail-badge">${st.sla} · ${st.conv}</div>
+            </div>
+            <div class="grid-3">
+                <div class="detail-col">
+                    <div class="detail-col-title">${t.colActions}</div>
+                    <ul class="detail-list">${st.actions.map(a => `<li>${a}</li>`).join('')}</ul>
+                </div>
+                <div class="detail-col">
+                    <div class="detail-col-title">${t.colCrm}</div>
+                    <ul class="detail-list">${st.crm.map(c => `<li>${c}</li>`).join('')}</ul>
+                </div>
+                <div class="detail-col">
+                    <div class="detail-col-title">${t.colScript}</div>
+                    <div class="script-quote">${st.script}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderObjections() {
+        const tbody = document.getElementById('objectionsBody');
+        const t = uiText[lang];
+        tbody.innerHTML = objectionsData[lang].map((item, idx) => `
+            <tr>
+                <td><div class="obj-quote">${item.quote}</div><span class="obj-tag">${item.tag}</span></td>
+                <td><div class="root-cause">${item.root}</div></td>
+                <td>
+                    <div class="script-box">
+                        <div id="scriptText-${idx}">${item.script}</div>
+                        <button type="button" class="copy-btn no-print" id="copyBtn-${idx}" onclick="copyScript(${idx})">${t.copyBtn}</button>
+                    </div>
+                </td>
+                <td><div class="proof-pill">${item.proof}</div></td>
+            </tr>
+        `).join('');
+    }
+
+    function copyScript(idx) {
+        const text = document.getElementById(`scriptText-${idx}`).textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById(`copyBtn-${idx}`);
+            btn.textContent = uiText[lang].copiedBtn;
+            setTimeout(() => { btn.textContent = uiText[lang].copyBtn; }, 1800);
+        });
+    }
+
+    // Init
+    updateStrategy();
+    renderChecklist();
+    renderPipeline();
+    renderStageDetail(0);
+    renderObjections();
+</script>
+</body>
+</html>
