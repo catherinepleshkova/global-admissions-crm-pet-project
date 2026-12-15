@@ -1,6 +1,6 @@
 # VIP Admissions CRM & Sales Playbook (2026–2027)
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-c59b27?style=for-the-badge)](./index.html)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-c59b27?style=for-the-badge)](https://catherinepleshkova.github.io/global-admissions-crm-pet-project/)
 [![Language](https://img.shields.io/badge/Interface-RU%20%7C%20EN-10b981?style=for-the-badge)](#)
 [![CRM Ready](https://img.shields.io/badge/CRM-Bitrix24%20%7C%20amoCRM-38bdf8?style=for-the-badge)](#)
 [![Focus](https://img.shields.io/badge/Domain-VIP%20Education%20Advisory-1e3a8a?style=for-the-badge)](#)
